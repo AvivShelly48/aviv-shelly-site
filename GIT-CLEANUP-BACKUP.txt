@@ -1,0 +1,27 @@
+# Deleted merged branches — backup 2026-08-25
+
+## shellyurban
+413ed4168692b7ee9ef41187cd9b2d63b4249560  claude/apartment-pipeline-optimization-nx1010
+ecdcab44686e45964bee113d2922d5fb3acace66  claude/contractor-invoices-index-deletion-10y1i5
+e8689089b476637dfe6837237f2dd5f5578409d6  claude/drive-project-duplicates-h16kav
+48e2444bc18a0dc710099dcf67bc6f7f67c46a95  claude/new-session-ygi2mm
+04b077cf187df8481bb7a493ea86993cbba2ec09  claude/optimize-feature-performance-svcdr
+879a953ad23b6aee07af09a7cf1d159da887825e  claude/price-catalog-build-tj93f8
+6a95dfeebc4bf9bc64f928ee90d92139b9536f32  claude/rioshi-process-review-kh1pn5
+7d35bf291c55b64c9f73f44b8024b319f047c58b  claude/tasks-project-worker-username-9ngtb2
+201e76a1e07645ebd5589ef130c9b761b92aa5e1  codex/fix-code-for-main-synchronization
+b9f92a54d62db87e427b5f45a9ade6c92067dd86  codex/procurement-alert-confidence-v1
+4a5436519dffda4c8c4ea2e3d663b205d6f5639a  codex/procurement-date-repair-dry-run
+d2b3c96fba94789717a5dd48631a22c063482682  codex/procurement-price-audit-v1
+ce8e3e2bb9bd9c2fa72dd66c567269e3376572ee  codex/procurement-price-quality-v1
+05fae36d21f84eab45c030bf229c784effb69be9  fix-bug-001
+
+## site
+d8cfa1d9a7f6c4b34b329334a1b2e8a4c583844e  claude/active-theory-design-y95ms6
+b270d2d7621852beb04c9ec20f5b1af3e621be48  claude/new-brand-website-nsu0c7
+
+## web-site-shelly
+c9b62582953579d9c656754673204cb5e24aa9af  velaro
+
+## aviv-shelly-site
+c11609956666e35cbd69c5aca6da9a4a7031a3fb  claude/website-migration-sync-psfjxd
