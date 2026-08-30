@@ -66,7 +66,7 @@ class Material:
 
 MATERIALS = {
     "concrete":   Material("AR-CONC",    0.30, 0,  "m-concrete"),
-    "precast":    Material("CONC_PRECAST", 0.60, 0, "m-concrete"),
+    "precast":    Material("CONC_PRECAST", 0.60, 0, "m-precast"),
     "block":      Material("V_MASONRY200x100", 0.10, 0, "m-block"),
     "insulation": Material("INSULATION", 0.35, 0,  "m-insulation"),
     "acoustic":   Material("CORK",       0.30, 0,  "m-acoustic"),
@@ -81,6 +81,9 @@ MATERIALS = {
     "glass":      Material("GLASS",      0.40, 0,  "#bcd7e0"),
     "wood":       Material("WOOD1",      0.30, 0,  "#b08c5a"),
     "sealant":    Material("SOLID",      1.00, 0,  "#3f3f3f", solid=True),
+    "rebar":      Material("SOLID",      1.00, 0,  "#c9a227", solid=True),
+    # ‏מילוי נייטרלי לסימון אזור בתנוחה (‏אזור מסמך, אזור יציקה)
+    "hatch":      Material("ANSI31",     0.30, 0,  "m-hatch"),
 }
 
 ACI_RGB = {
@@ -268,7 +271,36 @@ class Detail:
         r = dia / 2.0
         pts = [(c[0] + r * math.cos(t), c[1] + r * math.sin(t))
                for t in [i * math.pi / 12 for i in range(24)]]
-        return self.poly(pts, layer=layer, material="sealant")
+        return self.poly(pts, layer=layer, material="rebar")
+
+    def section_mark(self, p1, p2, label, *, look=1):
+        """‏סימון חתך בתנוחה.
+
+        ‏מצייר זנב קצר בכל קצה של קו החתך, חץ לכיוון המבט ואות מזהה —
+        ‏בלי למתוח קו על פני השרטוט. ``look`` ‏הוא 1± ובוחר את צד המבט.
+        """
+        dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+        n = math.hypot(dx, dy) or 1.0
+        ux, uy = dx / n, dy / n
+        nx, ny = -uy * look, ux * look
+        tail = 5 * self.ts
+        arrow = 4 * self.ts
+        head, half = 2.2 * self.scale, 0.8 * self.scale
+
+        for end, ox, oy in ((p1, -ux, -uy), (p2, ux, uy)):
+            base = (end[0] + ox * tail, end[1] + oy * tail)
+            self.line(end, base, layer="SYMB", lw=0.7)
+            tip = (base[0] + nx * arrow, base[1] + ny * arrow)
+            self.line(base, tip, layer="SYMB", lw=0.7)
+            back = (tip[0] - nx * head, tip[1] - ny * head)
+            self.poly([tip,
+                       (back[0] + ux * half, back[1] + uy * half),
+                       (back[0] - ux * half, back[1] - uy * half)],
+                      layer="SYMB", material="sealant")
+            self.text((end[0] + ox * (tail + 3.5 * self.ts),
+                       end[1] + oy * (tail + 3.5 * self.ts)),
+                      label, height=self.ts * 1.3, bold=True, align="center")
+        return self
 
     # ---------------------------------------------------------- הערות
 
@@ -693,6 +725,12 @@ class Detail:
                  f'<line x1="0" y1="0" x2="0" y2="{6*s}" stroke="#a8a49c" '
                  f'stroke-width="{0.35*s}"/>'
                  f'<circle cx="{3*s}" cy="{2*s}" r="{0.7*s}" fill="#b5b0a6"/></pattern>')
+        d.append(f'<pattern id="m-precast" width="{6*s}" height="{6*s}" '
+                 f'patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">'
+                 f'<rect width="{6*s}" height="{6*s}" fill="#dfe5e8"/>'
+                 f'<line x1="0" y1="0" x2="0" y2="{6*s}" stroke="#93a1a7" '
+                 f'stroke-width="{0.35*s}"/>'
+                 f'<circle cx="{3*s}" cy="{2*s}" r="{0.7*s}" fill="#a6b2b8"/></pattern>')
         d.append(f'<pattern id="m-block" width="{20*s}" height="{10*s}" '
                  f'patternUnits="userSpaceOnUse">'
                  f'<rect width="{20*s}" height="{10*s}" fill="#eeebe4" stroke="#b0aba1" '
@@ -717,6 +755,11 @@ class Detail:
                  f'<circle cx="{2*s}" cy="{2*s}" r="{1.1*s}" fill="none" stroke="#9c988e" '
                  f'stroke-width="{0.3*s}"/>'
                  f'<circle cx="{5*s}" cy="{5*s}" r="{1.4*s}" fill="none" stroke="#9c988e" '
+                 f'stroke-width="{0.3*s}"/></pattern>')
+        d.append(f'<pattern id="m-hatch" width="{5*s}" height="{5*s}" '
+                 f'patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+                 f'<rect width="{5*s}" height="{5*s}" fill="#f4f1ea"/>'
+                 f'<line x1="0" y1="0" x2="0" y2="{5*s}" stroke="#b9b4a8" '
                  f'stroke-width="{0.3*s}"/></pattern>')
         d.append(f'<pattern id="m-soil" width="{6*s}" height="{6*s}" '
                  f'patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
