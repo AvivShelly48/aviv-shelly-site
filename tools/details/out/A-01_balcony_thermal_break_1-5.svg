@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2970.0 2100.0" width="100%" style="max-width:1100px;font-family:'Noto Sans Hebrew','Arial Hebrew',Arial,sans-serif">
+<defs><pattern id="m-concrete" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#e6e3dd"/><line x1="0" y1="0" x2="0" y2="30" stroke="#a8a49c" stroke-width="1.75"/><circle cx="15" cy="10" r="3.5" fill="#b5b0a6"/></pattern><pattern id="m-block" width="100" height="50" patternUnits="userSpaceOnUse"><rect width="100" height="50" fill="#eeebe4" stroke="#b0aba1" stroke-width="1.5"/></pattern><pattern id="m-insulation" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="#dff1f2"/><path d="M0 0 L25 25 M25 0 L0 25" stroke="#4bb3bb" stroke-width="1.5"/></pattern><pattern id="m-acoustic" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#efe6d8"/><circle cx="5" cy="5" r="2.5" fill="#c2ac86"/><circle cx="15" cy="15" r="2.5" fill="#c2ac86"/></pattern><pattern id="m-screed" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f0eee9"/><circle cx="10" cy="10" r="2.0" fill="#adaaa2"/></pattern><pattern id="m-gravel" width="35" height="35" patternUnits="userSpaceOnUse"><rect width="35" height="35" fill="#eceae4"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#9c988e" stroke-width="1.5"/><circle cx="25" cy="25" r="7.0" fill="none" stroke="#9c988e" stroke-width="1.5"/></pattern><pattern id="m-soil" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="30" height="30" fill="#eae2d2"/><line x1="0" y1="0" x2="30" y2="0" stroke="#b6a482" stroke-width="1.5"/></pattern></defs>
+<rect x="0" y="0" width="2970.0" height="2100.0" fill="#fbfaf7"/>
+<polygon points="458.00,854.00 1378.00,854.00 1378.00,654.00 458.00,654.00" fill="url(#m-concrete)" stroke="#6b6b6b" stroke-width="2.50" stroke-linejoin="round"/>
+<polygon points="1178.00,1354.00 1378.00,1354.00 1378.00,854.00 1178.00,854.00" fill="url(#m-concrete)" stroke="#6b6b6b" stroke-width="2.50" stroke-linejoin="round"/>
+<polygon points="1378.00,1354.00 1458.00,1354.00 1458.00,854.00 1378.00,854.00" fill="url(#m-insulation)" stroke="#2aa8b0" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="1458.00,1354.00 1464.00,1354.00 1464.00,854.00 1458.00,854.00" fill="#e8e2d8" stroke="#8d5a2b" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="1378.00,854.00 1458.00,854.00 1458.00,654.00 1378.00,654.00" fill="url(#m-insulation)" stroke="#2aa8b0" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="1378.00,834.00 1458.00,834.00 1458.00,789.00 1378.00,789.00" fill="url(#m-concrete)" stroke="#6b6b6b" stroke-width="2.50" stroke-linejoin="round"/>
+<polygon points="1458.00,854.00 2618.00,854.00 2618.00,842.00 2630.00,842.00 2630.00,854.00 2658.00,854.00 2658.00,654.00 1458.00,654.00" fill="url(#m-concrete)" stroke="#6b6b6b" stroke-width="2.50" stroke-linejoin="round"/>
+<polygon points="458.00,654.00 1378.00,654.00 1378.00,634.00 458.00,634.00" fill="url(#m-acoustic)" stroke="#2aa8b0" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="458.00,634.00 1378.00,634.00 1378.00,584.00 458.00,584.00" fill="url(#m-screed)" stroke="#9a9a9a" stroke-width="0.90" stroke-linejoin="round"/>
+<polygon points="458.00,584.00 1378.00,584.00 1378.00,564.00 458.00,564.00" fill="#8d8478" stroke="#8d5a2b" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="1378.00,654.00 2653.00,654.00 2653.00,649.00 1378.00,649.00" fill="#c0392b" stroke="#d33" stroke-width="2.50" stroke-linejoin="round"/>
+<polygon points="1378.00,649.00 1384.00,649.00 1384.00,534.00 1378.00,534.00" fill="#c0392b" stroke="#d33" stroke-width="2.50" stroke-linejoin="round"/>
+<polygon points="1384.00,649.00 1498.00,649.00 1498.00,614.00 1384.00,614.00" fill="url(#m-screed)" stroke="#9a9a9a" stroke-width="0.90" stroke-linejoin="round"/>
+<polygon points="1384.00,614.00 1498.00,614.00 1498.00,576.00 1468.00,576.00 1468.00,592.00 1384.00,592.00" fill="#5b7c99" stroke="#36c" stroke-width="1.75" stroke-linejoin="round"/>
+<polygon points="1428.00,576.00 1498.00,576.00 1498.00,564.00 1428.00,564.00" fill="#5b7c99" stroke="#36c" stroke-width="1.75" stroke-linejoin="round"/>
+<polygon points="1518.00,649.00 1618.00,649.00 1618.00,596.00 1606.00,596.00 1606.00,634.00 1530.00,634.00 1530.00,596.00 1518.00,596.00" fill="#5b7c99" stroke="#36c" stroke-width="1.75" stroke-linejoin="round"/>
+<polygon points="1530.00,608.00 1606.00,608.00 1606.00,596.00 1530.00,596.00" fill="#5b7c99" stroke="#36c" stroke-width="1.75" stroke-linejoin="round"/>
+<polygon points="1618.00,649.00 2638.00,649.00 2638.00,632.00 1618.00,616.00" fill="url(#m-screed)" stroke="#9a9a9a" stroke-width="0.90" stroke-linejoin="round"/>
+<polygon points="1618.00,616.00 2638.00,632.00 2638.00,612.00 1618.00,596.00" fill="#8d8478" stroke="#8d5a2b" stroke-width="1.25" stroke-linejoin="round"/>
+<polygon points="2638.00,632.00 2658.00,632.00 2658.00,596.00 2638.00,596.00" fill="#5b7c99" stroke="#36c" stroke-width="1.75" stroke-linejoin="round"/>
+<polygon points="2658.00,774.00 2672.00,774.00 2672.00,564.00 2658.00,564.00" fill="#5b7c99" stroke="#36c" stroke-width="1.75" stroke-linejoin="round"/>
+<polygon points="2672.00,564.00 2712.00,564.00 2712.00,264.00 2672.00,264.00" fill="#5b7c99" stroke="#36c" stroke-width="1.75" stroke-linejoin="round"/>
+<line x1="1078.00" y1="699.00" x2="1888.00" y2="699.00" stroke="#c9a227" stroke-width="3.50" stroke-linecap="round"/>
+<line x1="1158.00" y1="812.00" x2="1788.00" y2="812.00" stroke="#c9a227" stroke-width="3.50" stroke-linecap="round"/>
+<line x1="1363.00" y1="822.00" x2="1483.00" y2="709.00" stroke="#c9a227" stroke-width="3.50" stroke-linecap="round"/>
+<line x1="1433.00" y1="822.00" x2="1553.00" y2="709.00" stroke="#c9a227" stroke-width="3.50" stroke-linecap="round"/>
+<line x1="2658.00" y1="744.00" x2="2578.00" y2="744.00" stroke="#36c" stroke-width="3.00" stroke-linecap="round"/>
+<line x1="2658.00" y1="674.00" x2="2578.00" y2="674.00" stroke="#36c" stroke-width="3.00" stroke-linecap="round"/>
+<line x1="2662.00" y1="282.00" x2="2722.00" y2="262.00" stroke="#36c" stroke-width="2.00" stroke-linecap="round"/>
+<line x1="2662.00" y1="266.00" x2="2722.00" y2="246.00" stroke="#36c" stroke-width="2.00" stroke-linecap="round"/>
+<line x1="458.00" y1="854.00" x2="426.00" y2="754.00" stroke="#1a1a1a" stroke-width="1.00" stroke-linecap="round"/>
+<line x1="426.00" y1="754.00" x2="458.00" y2="654.00" stroke="#1a1a1a" stroke-width="1.00" stroke-linecap="round"/>
+<line x1="458.00" y1="654.00" x2="426.00" y2="609.00" stroke="#1a1a1a" stroke-width="1.00" stroke-linecap="round"/>
+<line x1="426.00" y1="609.00" x2="458.00" y2="564.00" stroke="#1a1a1a" stroke-width="1.00" stroke-linecap="round"/>
+<line x1="1178.00" y1="1354.00" x2="1203.00" y2="1386.00" stroke="#1a1a1a" stroke-width="1.00" stroke-linecap="round"/>
+<line x1="1378.00" y1="1354.00" x2="1353.00" y2="1386.00" stroke="#1a1a1a" stroke-width="1.00" stroke-linecap="round"/>
+<line x1="308.00" y1="854.00" x2="308.00" y2="654.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="458.00" y1="854.00" x2="308.00" y2="854.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="300.00" y1="862.00" x2="316.00" y2="846.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="458.00" y1="654.00" x2="308.00" y2="654.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="300.00" y1="662.00" x2="316.00" y2="646.00" stroke="#3a3" stroke-width="0.90"/>
+<text x="302.00" y="754.00" font-size="11.00" fill="#3a3" text-anchor="middle" direction="rtl" transform="rotate(-90 302.00 754.00)">200</text>
+<line x1="308.00" y1="654.00" x2="308.00" y2="564.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="458.00" y1="654.00" x2="308.00" y2="654.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="300.00" y1="662.00" x2="316.00" y2="646.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="458.00" y1="564.00" x2="308.00" y2="564.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="300.00" y1="572.00" x2="316.00" y2="556.00" stroke="#3a3" stroke-width="0.90"/>
+<text x="302.00" y="609.00" font-size="11.00" fill="#3a3" text-anchor="middle" direction="rtl" transform="rotate(-90 302.00 609.00)">90</text>
+<line x1="1378.00" y1="454.00" x2="1458.00" y2="454.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="1378.00" y1="654.00" x2="1378.00" y2="454.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="1370.00" y1="462.00" x2="1386.00" y2="446.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="1458.00" y1="654.00" x2="1458.00" y2="454.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="1450.00" y1="462.00" x2="1466.00" y2="446.00" stroke="#3a3" stroke-width="0.90"/>
+<text x="1418.00" y="447.00" font-size="11.00" fill="#3a3" text-anchor="middle" direction="rtl">80</text>
+<line x1="1458.00" y1="1006.00" x2="2658.00" y2="1006.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="1458.00" y1="854.00" x2="1458.00" y2="1006.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="1450.00" y1="1014.00" x2="1466.00" y2="998.00" stroke="#3a3" stroke-width="0.90"/>
+<line x1="2658.00" y1="854.00" x2="2658.00" y2="1006.00" stroke="#3a3" stroke-width="0.63"/>
+<line x1="2650.00" y1="1014.00" x2="2666.00" y2="998.00" stroke="#3a3" stroke-width="0.90"/>
+<text x="2058.00" y="999.00" font-size="11.00" fill="#3a3" text-anchor="middle" direction="rtl">1200</text>
+<polyline points="627.00,553.00 638.00,564.00 649.00,553.00" fill="none" stroke="#a3a" stroke-width="1.25"/>
+<line x1="627.00" y1="553.00" x2="572.00" y2="553.00" stroke="#a3a" stroke-width="1.25"/>
+<text x="566.50" y="546.40" font-size="11.00" fill="#a3a" direction="rtl" text-anchor="start">מפלס דירה גמור ±0.00</text>
+<polyline points="1947.00,590.00 1958.00,601.00 1969.00,590.00" fill="none" stroke="#a3a" stroke-width="1.25"/>
+<line x1="1947.00" y1="590.00" x2="2024.00" y2="590.00" stroke="#a3a" stroke-width="1.25"/>
+<text x="2029.50" y="583.40" font-size="11.00" fill="#a3a" direction="rtl" text-anchor="end">מרפסת גמור −32 מ״מ</text>
+<line x1="642.14" y1="363.43" x2="958.00" y2="574.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="958.00" cy="574.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="628.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="628.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">1</text>
+<line x1="807.04" y1="368.40" x2="958.00" y2="609.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="958.00" cy="609.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="798.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="798.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">2</text>
+<line x1="967.41" y1="370.99" x2="958.00" y2="644.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="958.00" cy="644.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="968.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="968.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">3</text>
+<line x1="588.08" y1="1120.31" x2="858.00" y2="754.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="858.00" cy="754.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="578.00" cy="1134.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="578.00" y="1137.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">4</text>
+<line x1="1305.92" y1="369.04" x2="1418.00" y2="582.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1418.00" cy="582.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="1298.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="1298.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">5</text>
+<line x1="1853.90" y1="369.94" x2="1958.00" y2="651.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1958.00" cy="651.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="1848.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="1848.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">6</text>
+<line x1="1521.36" y1="370.66" x2="1568.00" y2="602.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1568.00" cy="602.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="1518.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="1518.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">7</text>
+<line x1="2060.46" y1="370.82" x2="2098.00" y2="628.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="2098.00" cy="628.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="2058.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="2058.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">8</text>
+<line x1="2250.01" y1="370.88" x2="2278.00" y2="606.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="2278.00" cy="606.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="2248.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="2248.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">9</text>
+<line x1="911.85" y1="1124.14" x2="1418.00" y2="764.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1418.00" cy="764.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="898.00" cy="1134.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="898.00" y="1137.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">10</text>
+<line x1="1168.76" y1="1120.84" x2="1418.00" y2="816.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1418.00" cy="816.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="1158.00" cy="1134.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="1158.00" y="1137.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">11</text>
+<line x1="1426.21" y1="1119.12" x2="1658.00" y2="699.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1658.00" cy="699.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="1418.00" cy="1134.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="1418.00" y="1137.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">12</text>
+<line x1="1965.92" y1="1118.96" x2="2158.00" y2="754.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="2158.00" cy="754.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="1958.00" cy="1134.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="1958.00" y="1137.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">13</text>
+<line x1="2369.53" y1="1121.51" x2="2624.00" y2="846.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="2624.00" cy="846.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="2358.00" cy="1134.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="2358.00" y="1137.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">14</text>
+<line x1="2477.68" y1="367.98" x2="2648.00" y2="614.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="2648.00" cy="614.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="2468.00" cy="354.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="2468.00" y="357.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">15</text>
+<line x1="2696.67" y1="1117.05" x2="2665.00" y2="714.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="2665.00" cy="714.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="2698.00" cy="1134.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="2698.00" y="1137.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">16</text>
+<line x1="2561.96" y1="494.30" x2="2692.00" y2="404.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="2692.00" cy="404.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="2548.00" cy="504.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="2548.00" y="507.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">17</text>
+<line x1="594.35" y1="1299.33" x2="1278.00" y2="1104.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1278.00" cy="1104.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="578.00" cy="1304.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="578.00" y="1307.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">18</text>
+<line x1="914.33" y1="1299.29" x2="1418.00" y2="1154.00" stroke="#1a1a1a" stroke-width="0.90"/>
+<circle cx="1418.00" cy="1154.00" r="5.00" fill="#1a1a1a"/>
+<circle cx="898.00" cy="1304.00" r="17.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.26"/>
+<text x="898.00" y="1307.85" font-size="11.00" text-anchor="middle" fill="#1a1a1a">19</text>
+<rect x="0.88" y="0.88" width="2968.25" height="2098.25" fill="none" stroke="#1a1a1a" stroke-width="1.75"/>
+<rect x="1.75" y="1876.00" width="2966.50" height="222.25" fill="#f2efe8"/>
+<line x1="0" y1="1876.00" x2="2970.00" y2="1876.00" stroke="#1a1a1a" stroke-width="1.75"/>
+<line x1="0" y1="1632.00" x2="2970.00" y2="1632.00" stroke="#1a1a1a" stroke-width="1.05"/>
+<text x="2950.00" y="1663.00" font-size="11.00" text-anchor="start" direction="rtl" fill="#1a1a1a" font-weight="700">מקרא</text>
+<circle cx="2928.50" cy="1699.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="2928.50" y="1703.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">1</text>
+<text x="2909.50" y="1703.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">ריצוף פורצלן 20 מ״מ ע״ג דבק</text>
+<circle cx="2928.50" cy="1726.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="2928.50" y="1730.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">2</text>
+<text x="2909.50" y="1730.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">מדה מזוינת 50 מ״מ</text>
+<circle cx="2928.50" cy="1753.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="2928.50" y="1757.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">3</text>
+<text x="2909.50" y="1757.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">לוח בידוד אקוסטי 20 מ״מ, ת״י 1004</text>
+<circle cx="2928.50" cy="1780.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="2928.50" y="1784.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">4</text>
+<text x="2909.50" y="1784.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">רצפת בטון מזוין 200 מ״מ</text>
+<circle cx="2928.50" cy="1807.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="2928.50" y="1811.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">5</text>
+<text x="2909.50" y="1811.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">סף אלומיניום עם ניתוק תרמי — מפלס נגיש ללא מדרגה</text>
+<circle cx="2928.50" cy="1834.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="2928.50" y="1838.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">6</text>
+<text x="2909.50" y="1838.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">איטום ממברנה גמישה; רולקה עולה 120 מ״מ בקו הדלת</text>
+<circle cx="2928.50" cy="1861.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="2928.50" y="1865.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">7</text>
+<text x="2909.50" y="1865.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">תעלת ניקוז ליניארית לאורך הסף</text>
+<circle cx="1958.50" cy="1699.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="1958.50" y="1703.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">8</text>
+<text x="1939.50" y="1703.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">מדה משופעת 1.5%, עובי מינימלי 15 מ״מ</text>
+<circle cx="1958.50" cy="1726.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="1958.50" y="1730.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">9</text>
+<text x="1939.50" y="1730.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">ריצוף חוץ נגד החלקה R11 ע״ג דבק</text>
+<circle cx="1958.50" cy="1753.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="1958.50" y="1757.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">10</text>
+<text x="1939.50" y="1757.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">אלמנט ניתוק תרמי h=200, גוף בידוד 80 מ״מ</text>
+<circle cx="1958.50" cy="1780.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="1958.50" y="1784.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">11</text>
+<text x="1939.50" y="1784.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">מיסב לחיצה מבטון עתיר חוזק</text>
+<circle cx="1958.50" cy="1807.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="1958.50" y="1811.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">12</text>
+<text x="1939.50" y="1811.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">זיון עובר דרך האלמנט — מוטות פלב״ם</text>
+<circle cx="1958.50" cy="1834.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="1958.50" y="1838.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">13</text>
+<text x="1939.50" y="1838.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">מרפסת בטון מזוין 200 מ״מ, זיז 1.20 מ׳</text>
+<circle cx="1958.50" cy="1861.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="1958.50" y="1865.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">14</text>
+<text x="1939.50" y="1865.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">חריץ מים 12×12 מ״מ בתחתית הקונזול</text>
+<circle cx="988.50" cy="1699.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="988.50" y="1703.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">15</text>
+<text x="969.50" y="1703.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">פרופיל קצה אלומיניום לריצוף</text>
+<circle cx="988.50" cy="1726.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="988.50" y="1730.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">16</text>
+<text x="969.50" y="1730.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">עיגון המעקה בצד הקונזול — ללא ניקוב שכבת האיטום</text>
+<circle cx="988.50" cy="1753.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="988.50" y="1757.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">17</text>
+<text x="969.50" y="1757.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">מעקה אלומיניום, גובה 1050 מ״מ מעל מפלס גמור</text>
+<circle cx="988.50" cy="1780.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="988.50" y="1784.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">18</text>
+<text x="969.50" y="1784.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">קיר בטון מזוין 200 מ״מ</text>
+<circle cx="988.50" cy="1807.85" r="11.50" fill="#fff" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="988.50" y="1811.00" font-size="9.00" text-anchor="middle" fill="#1a1a1a">19</text>
+<text x="969.50" y="1811.00" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">בידוד תרמי חיצוני 80 מ״מ (ETICS) — רציף עם אלמנט הניתוק</text>
+<rect x="35.00" y="1973.52" width="62.50" height="10.00" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.25"/>
+<rect x="97.50" y="1973.52" width="62.50" height="10.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.25"/>
+<rect x="160.00" y="1973.52" width="62.50" height="10.00" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.25"/>
+<rect x="222.50" y="1973.52" width="62.50" height="10.00" fill="#fbfaf7" stroke="#1a1a1a" stroke-width="1.25"/>
+<text x="35.00" y="1991.52" font-size="9.00" text-anchor="middle" fill="#1a1a1a">0</text>
+<text x="285.00" y="1991.52" font-size="9.00" text-anchor="middle" fill="#1a1a1a">250</text>
+<text x="35.00" y="1966.52" font-size="9.00" text-anchor="end" direction="rtl" fill="#1a1a1a">קנ״מ 1:5 · מ״מ</text>
+<text x="2950.00" y="1911.40" font-size="16.50" text-anchor="start" direction="rtl" fill="#1a1a1a" font-weight="700">ניתוק תרמי בחיבור מרפסת קונזולית</text>
+<text x="2950.00" y="1942.75" font-size="11.00" text-anchor="start" direction="rtl" fill="#1a1a1a">חתך אנכי בקו הדלת · רצפה, אלמנט ניתוק, מרפסת ומעקה</text>
+<text x="2950.00" y="1963.65" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">פרויקט: מתחם שפירא 12–20, אשקלון   |   פרט מס׳ A-01   |   קנ״מ 1:5   |   מידות במ״מ   |   גיליון A2   |   2026-08-30</text>
+<text x="2950.00" y="1980.75" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">עורך: Shelly Urban Group</text>
+<text x="2950.00" y="1997.85" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">1. כל המידות במ״מ. אין למדוד מהשרטוט — לעבוד לפי מידות רשומות בלבד.</text>
+<text x="2950.00" y="2014.95" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">2. פרט עקרוני לתיאום יועצים. טעון אישור קונסטרוקטור ויועץ איטום לפני ביצוע.</text>
+<text x="2950.00" y="2032.05" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">3. אלמנט הניתוק התרמי, סוגו ומיקום מוטות הזיון — לפי חישוב סטטי ומפרט היצרן.</text>
+<text x="2950.00" y="2049.15" font-size="9.00" text-anchor="start" direction="rtl" fill="#1a1a1a">4. רציפות קו הבידוד לפי דרישות ת״י 5282 (דירוג אנרגטי) ות״י 1045.</text>
+</svg>

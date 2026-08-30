@@ -155,6 +155,33 @@ class _Text:
     align: str           # left | right | center
 
 
+# ------------------------------------------------------------ גיליונות
+
+# ‏מידות נייר במ״מ, לרוחב
+ISO_SHEETS = [("A4", 297, 210), ("A3", 420, 297), ("A2", 594, 420),
+              ("A1", 841, 594), ("A0", 1189, 841)]
+
+
+def fit_sheet(w_paper, h_paper):
+    """‏הגיליון התקני הקטן ביותר שהשרטוט נכנס אליו, או ``None`` אם אין כזה."""
+    for name, pw, ph in ISO_SHEETS:
+        if w_paper <= pw and h_paper <= ph:
+            return name, pw, ph
+        if w_paper <= ph and h_paper <= pw:
+            return name + " לאורך", ph, pw
+    return None
+
+
+def nice_bar_length(scale, target_paper_mm=55):
+    """‏אורך עגול לסרגל קנה המידה, ביחידות מודל."""
+    limit = target_paper_mm * scale
+    best = 10
+    for step in (10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000):
+        if step <= limit:
+            best = step
+    return best
+
+
 # ---------------------------------------------------------------- הפרט
 
 class Detail:
@@ -162,7 +189,7 @@ class Detail:
 
     def __init__(self, *, title, number, project, scale=5,
                  drawn_by="Shelly Urban Group", date=None, notes=None,
-                 subtitle=""):
+                 subtitle="", paper=True):
         self.title = title
         self.subtitle = subtitle
         self.number = number
@@ -171,6 +198,8 @@ class Detail:
         self.drawn_by = drawn_by
         self.date = date or _dt.date.today().isoformat()
         self.notes = list(notes or [])
+        self.paper = paper           # ‏להרחיב את המסגרת לגיליון ISO תקני
+        self.sheet_name = None       # ‏מתמלא ב-_sheet()
 
         self.shapes: list[_Shape] = []
         self.lines: list[_Line] = []
@@ -337,6 +366,19 @@ class Detail:
         if fx1 - fx0 < min_w:
             pad = (min_w - (fx1 - fx0)) / 2
             fx0 -= pad; fx1 += pad
+
+        # ‏הרחבה לגיליון תקני, כדי שהפלט יודפס כמו שהוא
+        self.sheet_name = None
+        if self.paper:
+            fit = fit_sheet((fx1 - fx0) / self.scale, (fy1 - fy0) / self.scale)
+            if fit:
+                self.sheet_name, pw, ph = fit
+                dx = (pw * self.scale - (fx1 - fx0)) / 2
+                dy = (ph * self.scale - (fy1 - fy0)) / 2
+                fx0 -= dx; fx1 += dx
+                # ‏חצי מעל השרטוט וחצי מתחתיו, כדי שהפרט יישאר ממורכז
+                # ‏במרחב שבין המסגרת העליונה לרצועת המקרא
+                fy0 -= dy; fy1 += dy
         return (fx0, fy0, fx1, fy1), tb_h, lg_h
 
     # ---------------------------------------------------------- פלט DXF
@@ -467,6 +509,22 @@ class Detail:
                 t.set_placement((cx_right - 2 * lr - 1.5 * self.scale, y),
                                 align=TextEntityAlignment.RIGHT)
 
+        boxes, labels, caption = self._scalebar(fx0, fy0, tb_h)
+        for bx, by, bw, bh, filled in boxes:
+            pts = [(bx, by), (bx + bw, by), (bx + bw, by + bh), (bx, by + bh)]
+            msp.add_lwpolyline(pts, close=True, dxfattribs={"layer": L("FRAME")})
+            if filled:
+                hatch = msp.add_hatch(color=7, dxfattribs={"layer": L("FRAME")})
+                hatch.paths.add_polyline_path(pts, is_closed=True)
+                hatch.set_solid_fill(color=7)
+        for lx, ly, txt in labels:
+            t = msp.add_text(txt, height=self.ts_small, dxfattribs={"layer": L("FRAME")})
+            t.set_placement((lx, ly - self.ts_small),
+                            align=TextEntityAlignment.MIDDLE_CENTER)
+        t = msp.add_text(caption[2], height=self.ts_small,
+                         dxfattribs={"layer": L("FRAME")})
+        t.set_placement((caption[0], caption[1]), align=TextEntityAlignment.LEFT)
+
         rows = self._titleblock_rows()
         y = fy0 + tb_h - pad - self.ts
         for txt, h, bold in rows:
@@ -490,12 +548,26 @@ class Detail:
             for ri, k in enumerate(col):
                 yield right, y_top - ri * 5.4 * self.scale, k
 
+    def _scalebar(self, fx0, fy0, tb_h, segments=4):
+        """‏סרגל קנה מידה: תיבות מתחלפות ותוויות, ביחידות המודל."""
+        L = nice_bar_length(self.scale)
+        seg = L / segments
+        h = 2.0 * self.scale
+        bx = fx0 + 7 * self.scale
+        by = fy0 + tb_h * 0.52
+        boxes = [(bx + i * seg, by, seg, h, i % 2 == 0) for i in range(segments)]
+        labels = [(bx, by - 1.6 * self.scale, "0"),
+                  (bx + L, by - 1.6 * self.scale, f"{L:g}")]
+        caption = (bx, by + h + 1.4 * self.scale, f"קנ״מ 1:{self.scale} · מ״מ")
+        return boxes, labels, caption
+
     def _titleblock_rows(self):
         rows = [(f"{self.title}", self.ts * 1.5, True)]
         if self.subtitle:
             rows.append((self.subtitle, self.ts, False))
+        sheet = f"   |   גיליון {self.sheet_name}" if self.sheet_name else ""
         rows.append((f"פרויקט: {self.project}   |   פרט מס׳ {self.number}   |   "
-                     f"קנ״מ 1:{self.scale}   |   מידות במ״מ   |   {self.date}",
+                     f"קנ״מ 1:{self.scale}   |   מידות במ״מ{sheet}   |   {self.date}",
                      self.ts_small, False))
         rows.append((f"עורך: {self.drawn_by}", self.ts_small, False))
         for i, n in enumerate(self.notes, 1):
@@ -582,6 +654,22 @@ class Detail:
                 o.append(f'<text x="{x-2*lr-1.5*self.scale:.2f}" y="{y:.2f}" '
                          f'font-size="{self.ts_small:.2f}" text-anchor="{_anchor("right")}" '
                          f'direction="rtl" fill="#1a1a1a">{_esc(k.text)}</text>')
+
+        boxes, labels, caption = self._scalebar(fx0, fy0, tb_h)
+        for bx, by, bw, bh, filled in boxes:
+            px, py = P((bx, by + bh))
+            fill = "#1a1a1a" if filled else "#fbfaf7"
+            o.append(f'<rect x="{px:.2f}" y="{py:.2f}" width="{bw:.2f}" '
+                     f'height="{bh:.2f}" fill="{fill}" stroke="#1a1a1a" '
+                     f'stroke-width="{0.25*self.scale:.2f}"/>')
+        for lx, ly, txt in labels:
+            px, py = P((lx, ly))
+            o.append(f'<text x="{px:.2f}" y="{py:.2f}" font-size="{self.ts_small:.2f}" '
+                     f'text-anchor="middle" fill="#1a1a1a">{_esc(txt)}</text>')
+        px, py = P(caption[:2])
+        o.append(f'<text x="{px:.2f}" y="{py:.2f}" font-size="{self.ts_small:.2f}" '
+                 f'text-anchor="{_anchor("left")}" direction="rtl" '
+                 f'fill="#1a1a1a">{_esc(caption[2])}</text>')
 
         y = ty + pad + self.ts * 1.4
         for txt, h, bold in self._titleblock_rows():
@@ -749,11 +837,84 @@ class Detail:
 
     # ---------------------------------------------------------- שמירה
 
+    def check_layout(self):
+        """‏מחזיר אזהרות על בועות שנדחסות זו לזו בקנה המידה הנוכחי.
+
+        ‏מיקומי הבועות נכתבים ביחידות מודל, ואילו קוטרן קבוע במ״מ נייר.
+        ‏לכן פריסה שנראית טוב ב-1:5 נעשית צפופה ב-1:20, וצריך לכוונן מחדש.
+        """
+        warn = []
+        gap = 2 * self.bubble_r + 1.5 * self.scale     # ‏1.5 מ״מ נייר בין השוליים
+        for i, a in enumerate(self.keys):
+            for b in self.keys[i + 1:]:
+                dist = math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1])
+                if dist < gap:
+                    warn.append(f"‏בועות {a.num} ו-{b.num} במרחק "
+                                f"{dist / self.scale:.1f} מ״מ נייר "
+                                f"(‏מומלץ לפחות {gap / self.scale:.1f})")
+
+        # ‏טקסט מפלס שנופל על גאומטריה — הקופסה קבועה במ״מ נייר ולכן
+        # ‏מתפשטת על פני יותר יחידות מודל ככל שקנה המידה גס יותר
+        polys = [sh.pts for sh in self.shapes]
+        for lv in self.levels:
+            sym = 2.2 * self.scale
+            w = len(lv.text) * 0.50 * self.ts
+            if lv.to_right:
+                tx0, tx1 = lv.pt[0] + sym * 6, lv.pt[0] + sym * 6.5 + w
+            else:
+                tx0, tx1 = lv.pt[0] - sym * 6.5 - w, lv.pt[0] - sym * 6
+            ty0 = lv.pt[1] + sym * 1.4
+            ty1 = ty0 + self.ts
+            if any(rect_hits_poly((tx0, ty0, tx1, ty1), poly) for poly in polys):
+                warn.append(f"‏טקסט המפלס «{lv.text}» חופף גאומטריה — "
+                            f"‏יש להזיז אותו או לקצר")
+        return warn
+
     def save(self, stem):
         os.makedirs(os.path.dirname(stem) or ".", exist_ok=True)
+        for w in self.check_layout():
+            print(f"  ‏אזהרה 1:{self.scale} — {w}")
         dxf = self._to_dxf(stem + ".dxf")
         svg = self._to_svg(stem + ".svg")
         return dxf, svg
+
+
+def _point_in_poly(pt, poly):
+    x, y = pt
+    inside = False
+    n = len(poly)
+    for i in range(n):
+        x0, y0 = poly[i]
+        x1, y1 = poly[(i + 1) % n]
+        if (y0 > y) != (y1 > y):
+            xin = x0 + (y - y0) * (x1 - x0) / ((y1 - y0) or 1e-12)
+            if x < xin:
+                inside = not inside
+    return inside
+
+
+def _segments_cross(a, b, c, d):
+    def side(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    d1, d2 = side(c, d, a), side(c, d, b)
+    d3, d4 = side(a, b, c), side(a, b, d)
+    return ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0))
+
+
+def rect_hits_poly(rect, poly):
+    """‏האם מלבן (x0, y0, x1, y1) ‏חופף מצולע. מדויק, לא לפי תיבה חוסמת."""
+    x0, y0, x1, y1 = rect
+    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    if any(_point_in_poly(c, poly) for c in corners):
+        return True
+    if any(x0 <= px <= x1 and y0 <= py <= y1 for px, py in poly):
+        return True
+    for i in range(4):
+        ra, rb = corners[i], corners[(i + 1) % 4]
+        for j in range(len(poly)):
+            if _segments_cross(ra, rb, poly[j], poly[(j + 1) % len(poly)]):
+                return True
+    return False
 
 
 def _toward(frm, to, dist):

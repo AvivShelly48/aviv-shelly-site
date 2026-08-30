@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """‏בונה את כל הפרטים שבתיקייה ``details/`` אל ``out/``.
 
-    python3 tools/details/build.py            # ‏הכול
-    python3 tools/details/build.py balcony    # ‏רק פרטים ששמם מכיל "balcony"
+    python3 tools/details/build.py                      # ‏הכול, בקנה המידה שנקבע בפרט
+    python3 tools/details/build.py balcony              # ‏רק פרטים ששמם מכיל "balcony"
+    python3 tools/details/build.py --scale 5,10         # ‏אותו פרט בכמה קני מידה
 """
 
 import importlib.util
@@ -22,7 +23,17 @@ def _load(path):
     return mod
 
 
-def main(filters):
+def main(argv):
+    scales, filters = None, []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--scale":
+            i += 1
+            scales = [int(v) for v in argv[i].replace(" ", "").split(",") if v]
+        else:
+            filters.append(argv[i])
+        i += 1
+
     sys.path.insert(0, HERE)
     os.makedirs(OUT, exist_ok=True)
     names = sorted(f for f in os.listdir(SRC)
@@ -35,11 +46,16 @@ def main(filters):
 
     for name in names:
         mod = _load(os.path.join(SRC, name))
-        detail = mod.build()
-        stem = os.path.join(OUT, f"{detail.number}_{os.path.splitext(name)[0]}")
-        for p in detail.save(stem):
-            print(f"  {os.path.relpath(p, os.getcwd())}  "
-                  f"({os.path.getsize(p) // 1024} KB)")
+        base = os.path.splitext(name)[0]
+        for sc in (scales or [None]):
+            detail = mod.build() if sc is None else mod.build(scale=sc)
+            stem = os.path.join(OUT, f"{detail.number}_{base}_1-{detail.scale}")
+            paths = detail.save(stem)
+            sheet = detail.sheet_name or "‏גיליון לא תקני"
+            print(f"  1:{detail.scale} · {sheet}")
+            for p in paths:
+                print(f"      {os.path.relpath(p, os.getcwd())}  "
+                      f"({os.path.getsize(p) // 1024} KB)")
     return 0
 
 
