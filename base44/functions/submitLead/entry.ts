@@ -42,6 +42,31 @@ Deno.serve(async (req) => {
     };
     const base44 = createClientFromRequest(req);
     const created = await base44.asServiceRole.entities.Lead.create(lead);
+    // Notify the app's admins. The lead is already saved, so a mail failure never fails the request.
+    try {
+      const admins = await base44.asServiceRole.entities.User.filter({ role: "admin" });
+      const text = [
+        `שם: ${lead.name}`,
+        `טלפון: ${lead.phone}`,
+        `דוא״ל: ${lead.email || "-"}`,
+        `פרויקט: ${lead.project || "כללי"}`,
+        `חדרים: ${lead.rooms || "-"}`,
+        `תקציב: ${lead.budget || "-"}`,
+        `אופק רכישה: ${lead.timeline || "-"}`,
+        `מקור: ${lead.source}`,
+        "",
+        lead.message,
+      ].join("\n");
+      const subject = `ליד חדש מהאתר: ${lead.name} · ${lead.project || "כללי"}`.replace(/[\r\n]+/g, " ");
+      const sent = await Promise.allSettled(
+        (admins || []).filter((u) => u.email).map((u) =>
+          base44.asServiceRole.integrations.Core.SendEmail({ to: u.email, subject, text })
+        ),
+      );
+      for (const s of sent) if (s.status === "rejected") console.error("lead email failed", String(s.reason));
+    } catch (e) {
+      console.error("lead email failed", String(e));
+    }
     return Response.json({ ok: true, id: created?.id }, { status: 201, headers: CORS });
   } catch (e) {
     return Response.json(
