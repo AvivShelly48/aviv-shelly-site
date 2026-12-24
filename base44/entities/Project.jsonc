@@ -66,5 +66,11 @@
       "description": "מזהה הפרויקט באפליקציית הניהול (ShellyUrban) — מפתח ההתאמה לסנכרון"
     }
   },
-  "required": ["title", "location", "cat", "stage", "image"]
+  "required": ["title", "location", "cat", "stage", "image"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": {},
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
 }
